@@ -8,6 +8,13 @@ Ein Prompt für Claude, der jeden Börsentag Newsflow, VIX und EMA 20/50 prüft 
 
 Der Prompt steht in **[prompt.md](prompt.md)**.
 
+## Die Strategie dahinter
+
+„Raus bei Crashes + Makrostrategie“: weniger Drawdown bei ähnlicher Rendite, zurückgerechnet von 2005 bis 2026.
+
+- **[Deutsch](https://stefluhh.github.io/crash-prophet/)**
+- **[English](https://stefluhh.github.io/crash-prophet/en.html)**
+
 ## Einrichten
 
 Voraussetzung ist ein bezahltes Claude-Abo.
