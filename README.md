@@ -1,36 +1,25 @@
-# Crash-Prophet
+# Weniger Drawdown bei ähnlicher Rendite
 
-Ein Prompt für Claude, der jeden Börsentag Newsflow, VIX und EMA 20/50 prüft und eine Ampel ausgibt. Gesucht werden die seltenen Nachrichten, die das Potenzial für einen Crash haben.
+**[Paper auf Deutsch lesen](https://stefluhh.github.io/crash-prophet/)** | **[Read the paper in English](https://stefluhh.github.io/crash-prophet/en.html)**
 
-- **Grün:** nichts Ungewöhnliches, der Normalfall
-- **Gelb:** Ein Szenario baut sich auf. Beobachten, nichts tun.
-- **Rot:** Das Ereignis ist eingetreten und trifft die Weltwirtschaft. Ausgestiegen wird erst, wenn der EMA Crossover 20/50 es bestätigt.
+**Deutsch:** Raus bei Crashes, Rebuy the dip und eine Makrostrategie nach US-Inflation und US-Arbeitslosenrate, zurückgerechnet von 2005 bis 2026. Ziel ist nicht die höchste Rendite, sondern ein kleinerer Verlust zwischendurch.
 
-Der Prompt steht in **[prompt.md](prompt.md)**.
+**English:** Exit on crashes, Rebuy the dip and a macro strategy based on US inflation and US unemployment, backtested from 2005 to 2026. The goal is not the highest return but smaller losses along the way.
 
-## Die Strategie dahinter
+| 2005–2026 | Halten / Hold | Strategie / Strategy |
+|---|---|---|
+| S&P 500 | 11.6% / −51% | 11.8% / −33% |
+| MSCI World | 9.7% / −53% | 10.1% / −35% |
+| MSCI World Momentum | 11.1% / −50% | 11.2% / −31% |
+| MSCI World Quality | 10.8% / −40% | 10.9% / −22% |
 
-„Raus bei Crashes + Makrostrategie“: weniger Drawdown bei ähnlicher Rendite, zurückgerechnet von 2005 bis 2026.
+Rendite pro Jahr / maximaler Drawdown, in Euro, vor Steuern. Die Crashes sind im Nachhinein ausgewählt.
+Annual return / maximum drawdown, in euros, before tax. The crashes were selected in hindsight.
 
-- **[Deutsch](https://stefluhh.github.io/crash-prophet/)**
-- **[English](https://stefluhh.github.io/crash-prophet/en.html)**
+## Crash-Prophet
 
-## Einrichten
+Ein [Prompt für Claude](prompt.md), der jeden Börsentag nach Nachrichten mit Crash-Potenzial sucht und eine Ampel ausgibt. Einrichten: [setup.md](setup.md)
 
-Voraussetzung ist ein bezahltes Claude-Abo.
+A [prompt for Claude](prompt.md) that looks for news with crash potential every trading day and returns a traffic light.
 
-1. Unter [claude.ai/code/routines](https://claude.ai/code/routines) eine neue Aufgabe anlegen, ohne Repository.
-2. Den Inhalt von [prompt.md](prompt.md) einfügen und die Schwellen anpassen.
-3. Zeitplan: montags bis freitags, 19 Uhr.
-
-In Claude Code geht es auch mit `/schedule`.
-
-Meldet der Lauf „not verifiable“ bei den Kursen, in der Cloud-Umgebung `query1.finance.yahoo.com` als erlaubte Domain eintragen.
-
-**Immer die aktuelle Fassung:** Repo forken, den Fork in der Aufgabe auswählen und als Prompt nur `Führe den Auftrag in prompt.md aus.` eintragen. Eigene Schwellen dann im Fork ändern.
-
-## Schwellen
-
-Die Schwellen sind Startwerte und nicht zurückgerechnet. Jeder sollte sie so einstellen, wie es für ihn passt. Das gilt vor allem für die Arbeitslosigkeit durch KI, denn so ein Szenario wird wahrscheinlich eher früh als spät eingepreist.
-
-Keine Anlageberatung.
+Keine Anlageberatung. Not investment advice.
